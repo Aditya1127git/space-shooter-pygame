@@ -3,6 +3,9 @@ import os
 import time
 import random
 
+
+#-------------#DEFINING PLAY BUTTON----------------
+
 def draw_play_button(window,mouse_pos):
     font = pygame.font.SysFont("comicsans",40)
 
@@ -18,6 +21,9 @@ def draw_play_button(window,mouse_pos):
     window.blit(text,(button_rect.x + button_rect.width // 2 - text.get_width() //2, button_rect.y + button_rect.height//2 - text.get_height() // 2))
 
     return button_rect
+
+#-------------#DEFINING HIGHSCORE BUTTON----------------
+
 
 def draw_highscore_button(window,mouse_pos):
     font = pygame.font.SysFont("comicsans", 32 )
@@ -37,6 +43,7 @@ def draw_highscore_button(window,mouse_pos):
 
     return button_rect
 
+#-------------DEFINING HIGHSCORE SAVING ---------------
 
 def load_highscore():
     if not os.path.exists("highscores.txt"):
@@ -57,7 +64,7 @@ WIDTH, HEIGHT = 1280, 720
 WINDOW = pygame.display.set_mode((WIDTH , HEIGHT))
 pygame.display.set_caption("Space mein Dhoom Dhadaka")
 
-# Loading spaceShip images
+#------------ Loading spaceShip images---------------
 
 GREEN_SPACE_SHIP = pygame.image.load(os.path.join("assets","images","pixel_ship_green_small.png"))
 ENEMY_1_SPACE_SHIP = pygame.image.load(os.path.join("assets","images","enemy-1.png"))
@@ -72,11 +79,13 @@ GREEN_LASERS = pygame.image.load(os.path.join("assets","images", "pixel_laser_gr
 BLUE_LASERS = pygame.image.load(os.path.join("assets","images", "pixel_laser_blue.png"))
 MAIN_LASERS = pygame.image.load(os.path.join("assets","images", "pixel_laser_yellow.png"))
 
-# BACKGROUND
+#---------------- BACKGROUND---------------------------
 BG = pygame.transform.scale(
     pygame.image.load(os.path.join("assets", "images", "background-black.png")),
     (WIDTH, HEIGHT))
 
+
+#-----------------LASERS-----------------------------
 class Laser:
     def __init__(self,x,y,img):
         self.x = x
@@ -95,6 +104,9 @@ class Laser:
 
     def collsion(self,obj):
         return collide(self, obj)
+
+
+#----------------SHIP------------------------
 
 
 class Ship:
@@ -146,6 +158,10 @@ class Ship:
     def get_height(self):
         return self.ship_img.get_height()
 
+
+#----------------PLAYER SHIP--------------------
+
+
 class Player(Ship):
     def __init__(self,x,y,health = 150):
         super().__init__(x,y,health)
@@ -193,6 +209,9 @@ class Player(Ship):
              self.ship_img.get_width() *
              (1-((self.max_health - self.health)/self.max_health )), 10))
 
+
+#--------------ENEMY SHIP--------------------
+
 class Enemy(Ship):
     COLOR_MAP = {
         "red": (ENEMY_2_SPACE_SHIP, RED_LASERS),
@@ -214,6 +233,8 @@ def collide(obj1, obj2):
     offset_x = obj2.x - obj1.x
     offset_y = obj2.y - obj1.y
     return obj1.mask.overlap(obj2.mask,(offset_x,offset_y)) != None
+
+#--------------------FPS, LIVES, SCORE, HIGHSCORE, PLAYER VEL, ENEMY VEL SABKUCH YAHI PE INITIATE KRA---------------------
 
 def main():
     global score
@@ -237,6 +258,9 @@ def main():
     clock = pygame.time.Clock()
     lost = False
     lost_count = 0
+
+
+#-------------------REWDRAW WINDOW BANAYA-------------------
 
     def redraw_window():
         WINDOW.blit(BG, (0, 0))
@@ -329,6 +353,8 @@ def main():
         ship.move_lasers(-ship.fire_speed ,enemies)
 
     return
+
+#-------------------HIGHSCORE SHOW KRNE KE LIYE BANAYA-----------------
 
 def show_highscore():
     running = True
